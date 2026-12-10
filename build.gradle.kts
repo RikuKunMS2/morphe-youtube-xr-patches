@@ -11,7 +11,7 @@ fun gitRefExists(ref: String): Boolean =
     }.result.get().exitValue == 0
 
 plugins {
-    id("com.diffplug.spotless") version "8.10.4"
+    id("com.diffplug.spotless") version "8.12.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
 }
 
