@@ -128,14 +128,14 @@ equal(
 // ---- rendering the section ---------------------------------------------------
 
 const twoNormal = renderSupportedVersionsSection(parseTargets(shipped));
-contains('render: two normal targets', twoNormal, '**YouTube VR 1.91.10** and **1.90.05**');
+contains('render: two normal targets', twoNormal, '**YouTube XR 1.91.10** and **1.90.05**');
 check('render: no experimental line', !twoNormal.toLowerCase().includes('experimental'));
 contains('render: says other versions are skipped', twoNormal, 'skipped by the patcher');
 check('render: section heading', twoNormal.startsWith('### 📱 Supported app versions'));
 contains('render: docs pointer', twoNormal, 'docs/VERSIONING.md');
 
 const singular = renderSupportedVersionsSection([{ version: '1.90.05', experimental: false }]);
-contains('render: singular form', singular, '**YouTube VR 1.90.05** (Meta Quest)');
+contains('render: singular form', singular, '**YouTube XR 1.90.05** (Android XR)');
 check('render: singular has no "and"', !singular.includes(' and '));
 
 const withExp = renderSupportedVersionsSection(parseTargets(withExperimental));
@@ -144,7 +144,7 @@ contains(
   withExp,
   'Experimental -- attempted, not verified: **1.91.0**.'
 );
-contains('render: normal line lists only the verified one', withExp, '**YouTube VR 1.90.05** (Meta Quest)');
+contains('render: normal line lists only the verified one', withExp, '**YouTube XR 1.90.05** (Android XR)');
 
 // Two experimental targets read as a list, not one clipped by the period.
 const twoExperimental = renderSupportedVersionsSection([
@@ -207,7 +207,7 @@ try {
   fs.writeFileSync(fake, 'AppTarget(\n    version = "2.0.0",\n    description = "Verified.",\n),\n', 'utf8');
   const rendered = await plugin.generateNotes({ file: fake }, {});
   check('plugin: generateNotes is a function', typeof plugin.generateNotes === 'function');
-  contains('plugin: renders the section from the overridden file', rendered, '**YouTube VR 2.0.0**');
+  contains('plugin: renders the section from the overridden file', rendered, '**YouTube XR 2.0.0**');
 
   const missing = path.join(scratch, 'gone.kt');
   let missingThrew = null;

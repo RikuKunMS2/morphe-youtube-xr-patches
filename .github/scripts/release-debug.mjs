@@ -48,8 +48,16 @@ console.log('writer at the tree top:', describe('conventional-changelog-writer')
 const { generateNotes } = await import(pluginEntry);
 
 // The commits the next release would actually see, so a rendering failure surfaces here
-// instead of inside the release.
-const raw = execSync('git log v1.22.1..HEAD --pretty=format:%H%x00%s%x00%b%x1e').toString();
+// instead of inside the release. The range starts at the most recent tag; in a fresh repo
+// (before the first tag exists) that is the whole history.
+const lastTag = (() => {
+  try {
+    return execSync('git describe --tags --abbrev=0', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || null;
+  } catch {
+    return null;
+  }
+})();
+const raw = execSync(`git log ${lastTag ? `${lastTag}..HEAD` : 'HEAD'} --pretty=format:%H%x00%s%x00%b%x1e`).toString();
 const commits = raw.split('\u001e').filter(Boolean).map((r) => {
   const [hash, subject, body] = r.split('\u0000');
   return { hash, key: hash.slice(0, 8), message: subject + (body ? '\n\n' + body : ''),
@@ -68,14 +76,19 @@ const pluginConfig = {
   ] },
 };
 
+const lastVersion = lastTag ? lastTag.replace(/^v/, '') : '0.0.0';
+const nextParts = lastVersion.split('.').map(Number);
+nextParts[2] += 1;
+const nextVersion = nextParts.join('.');
+
 try {
   const notes = await generateNotes(pluginConfig, {
     options: { repositoryUrl: 'https://github.com/RikuKunMS2/morphe-youtube-xr-patches.git' },
     branch: { type: 'release' },
     commits,
     releases: [],
-    lastRelease: { version: '1.22.1', gitTag: 'v1.22.1', gitHead: 'e96c8d6' },
-    nextRelease: { type: 'patch', version: '1.22.2', gitTag: 'v1.22.2' },
+    lastRelease: { version: lastVersion, gitTag: lastTag ?? '', gitHead: '' },
+    nextRelease: { type: 'patch', version: nextVersion, gitTag: `v${nextVersion}` },
   });
   console.log('RENDER OK, first 2 lines:\n' + notes.split('\n').slice(0, 2).join('\n'));
 } catch (e) {

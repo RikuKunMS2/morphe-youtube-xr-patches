@@ -111,16 +111,16 @@ export function renderSupportedVersionsSection(targets) {
   }
 
   // Bold units joined with "and"; the app name rides in the first unit of the verified line
-  // ("**YouTube VR 1.90.05** and **1.89.09**"), the way the README's supported-versions table
+  // ("**YouTube XR 1.90.05** and **1.89.09**"), the way the README's supported-versions table
   // reads. The experimental line uses plain version units -- the name has already been said.
   const joinAnd = (parts) => parts.join(' and ');
   const withAppName = (versions) =>
-    joinAnd(versions.map((v, i) => (i === 0 ? `**YouTube VR ${v}**` : `**${v}**`)));
+    joinAnd(versions.map((v, i) => (i === 0 ? `**YouTube XR ${v}**` : `**${v}**`)));
   const plain = (versions) => joinAnd(versions.map((v) => `**${v}**`));
   const lines = ['### 📱 Supported app versions', ''];
   if (normal.length > 0) {
     lines.push(
-      `This release patches ${withAppName(normal)} (Meta Quest). Any other app version ` +
+      `This release patches ${withAppName(normal)} (Android XR). Any other app version ` +
         'is skipped by the patcher, not failed -- see docs/VERSIONING.md in the repository.'
     );
   } else {

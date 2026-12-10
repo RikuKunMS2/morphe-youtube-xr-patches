@@ -112,6 +112,7 @@ param(
     # installs the in-headset QUIC row), so all of them are listed. Override with -RequirePatches.
     [string[]] $RequirePatches = @(
         'App name',
+        'Bypass package verification',
         'Default video quality',
         'Extension',
         'Hide ads',
@@ -121,7 +122,10 @@ param(
         'Remove viewer discretion dialog',
         'SponsorBlock',
         'Spoof app version',
-        'Spoof package name in User-Agent'
+        'Spoof package name in User-Agent',
+        'Use microG GmsCore',
+        'Use microG GmsCore (manifest)',
+        'Use microG accounts'
     ),
 
     # Extra patches to turn on for this run. Nothing is off by default any more, but naming
