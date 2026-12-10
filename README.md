@@ -30,6 +30,42 @@ Apply it to your own copy of the YouTube XR APK — the easiest source is Morphe
 an option, see [docs/GETTING-THE-APK.md](docs/GETTING-THE-APK.md). **The defaults are the
 recommended configuration.**
 
+#### Pull the stock APK from your own headset (adb)
+
+Same procedure on any Android XR headset — a dev kit (Puck) or a Samsung Galaxy XR. YouTube XR
+ships as **split APKs** (a `base.apk` plus config splits), so `pm path` prints several paths. Pull
+all of them: the patcher consumes the base, and the splits travel with the patched app at install
+time.
+
+```bash
+# 1. Connect (USB-C, or wireless adb once developer mode is on), then list the install:
+adb shell pm path com.google.android.apps.youtube.xr
+#    package:/data/app/~~.../com.google.android.apps.youtube.xr-.../base.apk
+#    package:/data/app/~~.../com.google.android.apps.youtube.xr-.../split_arm64_v8a.apk
+#    package:/data/app/~~.../com.google.android.apps.youtube.xr-.../split_en.apk
+#    package:/data/app/~~.../com.google.android.apps.youtube.xr-.../split_hdpi.apk
+
+# 2. Pull every listed path into the current folder:
+mkdir -p youtube-xr && cd youtube-xr
+adb shell pm path com.google.android.apps.youtube.xr |
+  sed 's/^package://' | while read -r path; do adb pull "$path" .; done
+```
+
+Patch the pulled `base.apk` with the bundle — Morphe Manager's **Use installed app** handles the
+split set for you; the CLI route is the `patch-and-install.ps1` command below. Installing the
+patched result by hand is one command, because a split set must go in together:
+
+```bash
+adb install-multiple -r -t \
+  clone-base.signed.apk \
+  clone-split_arm64_v8a-ytvr.signed.apk \
+  clone-split_en-ytvr.signed.apk \
+  clone-split_hdpi-ytvr.signed.apk
+```
+
+The full re-sign sequence behind those filenames (manifest package rewrite, zipalign, v2-only
+apksigner) is documented in [docs/INTERNALS.md](docs/INTERNALS.md).
+
 Sign-in needs **MicroG RE** (and a signed-in Google account in it) installed on the headset
 alongside the patched app.
 
