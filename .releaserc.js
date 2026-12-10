@@ -8,13 +8,7 @@
  * .releaserc this file replaced.
  */
 export default {
-  branches: [
-    'main',
-    {
-      name: 'develop',
-      prerelease: true,
-    },
-  ],
+  branches: ['main'],
   plugins: [
     [
       '@semantic-release/commit-analyzer',
@@ -83,13 +77,6 @@ export default {
           },
         ],
         successCommentCondition: false,
-      },
-    ],
-    [
-      '@cleyrop-org/semantic-release-backmerge',
-      {
-        backmergeBranches: [{ from: 'main', to: 'develop' }],
-        clearWorkspace: true,
       },
     ],
   ],
