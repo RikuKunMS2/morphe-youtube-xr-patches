@@ -87,7 +87,7 @@ Feature details, fingerprints and the versioning workflow live in
 [`docs/`](docs/README.md).
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0](https://github.com/RikuKunMS2/morphe-youtube-xr-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;16 patches total
+> **[v1.0.1](https://github.com/RikuKunMS2/morphe-youtube-xr-patches/releases/tag/v1.0.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;16 patches total
 <details open>
 <summary>📦 YouTube XR&nbsp;&nbsp;•&nbsp;&nbsp;16 patches</summary>
 <br>

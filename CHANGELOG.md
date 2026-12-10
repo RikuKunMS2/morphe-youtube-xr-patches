@@ -1,3 +1,15 @@
+## [1.0.1](https://github.com/RikuKunMS2/morphe-youtube-xr-patches/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* release pipeline for a main-only repo
+    .releaserc.js: branches = ['main'] (the develop prerelease entry is a ([df88ca6](https://github.com/RikuKunMS2/morphe-youtube-xr-patches/commit/df88ca63ca069dcd8fab6a9605b99a519dac957e))
+
+
+### 📱 Supported app versions
+
+This release patches **YouTube XR 1.91.10** (Android XR). Any other app version is skipped by the patcher, not failed -- see docs/VERSIONING.md in the repository.
+
 ## 1.0.0 (2026-12-10)
 
 ### 🐛 Bug Fixes
