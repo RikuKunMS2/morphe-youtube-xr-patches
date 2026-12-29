@@ -7,8 +7,8 @@ Patches for YouTube XR (Android XR / Snapdragon XR headsets), for use with
 
 ## ❓ About
 
-Patches for `com.google.android.apps.youtube.xr`, pinned to **1.91.10** and verified on an
-Android XR headset. The stock app cannot enumerate Google accounts on XR (the OS gates
+Patches for `com.google.android.apps.youtube.xr`, verified on an Android XR headset against
+**1.94.08** (current) and **1.91.10**. The stock app cannot enumerate Google accounts on XR (the OS gates
 `getAccountsByTypeForPackage` and the headset's signing cert is not registered on Google's API
 console), so this bundle:
 
@@ -130,9 +130,9 @@ Feature details, fingerprints and the versioning workflow live in
 
 **🎯 Supported versions:**
 
-| 1.91.10 |
-| :---: |
-| Verified on an Android XR headset: every fingerprint was re-derived against this build, and sign-in, the home and subscriptions feeds and playback were verified on device. |
+| 1.94.08 | 1.91.10 |
+| :---: | :---: |
+| Verified on an Android XR headset: every fingerprint was re-derived against this build, and sign-in, the home and subscriptions feeds and playback were verified on device. | Verified on an Android XR headset: every fingerprint was re-derived against this build, and sign-in, the home and subscriptions feeds and playback were verified on device. |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
